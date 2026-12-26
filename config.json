@@ -1,0 +1,13 @@
+{
+  "name": "SpamShield",
+  "title": "Check a message for spam",
+  "fields": [
+    "Message"
+  ],
+  "sample": [
+    "Claim your free prize now"
+  ],
+  "unit": "",
+  "source": "UCI SMS Spam Collection, Almeida & Hidalgo, doi:10.24432/C5CC84, CC BY 4.0. Deduplicated texts.",
+  "kind": "text"
+}

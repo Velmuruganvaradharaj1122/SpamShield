@@ -1,0 +1,1 @@
+Accuracy 0.9767 • 4128 training / 1032 test
