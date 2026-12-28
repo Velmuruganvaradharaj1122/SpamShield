@@ -412,7 +412,13 @@ export async function renderScannerPage(container) {
     }
   } catch (err) {
     metricSummary.textContent = 'Metrics unavailable';
-    showToast(err.message || 'Could not load backend config.');
+    if (import.meta.env.BASE_URL !== '/') {
+      subtitleEl.textContent = 'Live interface preview. Message classification needs the FastAPI backend, which GitHub Pages cannot run.';
+      submitBtn.disabled = true;
+      showToast('Static Pages preview loaded. The classifier API is not connected.');
+    } else {
+      showToast(err.message || 'Could not load backend config.');
+    }
   }
 
   return () => {
