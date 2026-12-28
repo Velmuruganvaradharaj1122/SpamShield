@@ -1,3 +1,13 @@
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const pageUrl = new URL(window.location.href);
+const pagesRoute = pageUrl.searchParams.get('p');
+if (pagesRoute !== null) {
+  pageUrl.searchParams.delete('p');
+  const routePath = pagesRoute ? `/${pagesRoute.replace(/^\/+/, '')}` : '/';
+  const query = pageUrl.searchParams.toString();
+  window.history.replaceState(null, '', `${basePath}${routePath}${query ? `?${query}` : ''}${pageUrl.hash}`);
+}
+
 import { mountHeader } from '../components/header.js';
 import { mountFooter } from '../components/footer.js';
 import { mountCommandPalette } from '../components/command-palette.js';
