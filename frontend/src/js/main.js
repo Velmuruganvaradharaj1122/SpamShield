@@ -116,8 +116,13 @@ async function bootstrap() {
 
   const header = mountHeader(headerRoot, {
     onOpenPalette: () => palette.open(),
-    onStartTour: () => tour.start(),
+    onStartTour: () => {
+      if (import.meta.env.BASE_URL === '/') tour.start();
+    },
   });
+  if (import.meta.env.BASE_URL !== '/') {
+    headerRoot.querySelectorAll('[data-start-tour]').forEach((button) => button.remove());
+  }
 
   const footer = mountFooter(footerRoot);
 
@@ -168,7 +173,7 @@ async function bootstrap() {
       : 'Local model offline');
   }
 
-  tour.maybeAutoStart();
+  if (import.meta.env.BASE_URL === '/') tour.maybeAutoStart();
 }
 
 bootstrap();
