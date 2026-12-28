@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Opening SpamShield</title>
+    <script>
+      const base = '/SpamShield/';
+      const path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : '';
+      const params = new URLSearchParams(location.search);
+      params.set('p', path);
+      location.replace(base + '?' + params.toString() + location.hash);
+    </script>
+  </head>
+  <body><p>Opening SpamShield…</p></body>
+</html>
