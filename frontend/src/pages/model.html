@@ -1,0 +1,192 @@
+<section class="page-view" aria-labelledby="model-title">
+  <div class="page-head">
+    <div>
+      <h1 id="model-title" class="page-title">Model insights</h1>
+      <p class="page-subtitle">
+        Live evaluation metrics, confusion matrix, dataset balance, and weighted vocabulary indicators from the trained local classifier.
+      </p>
+    </div>
+  </div>
+
+  <div class="metrics-grid" data-tour="model-metrics" data-metrics-grid>
+    <div class="card metric-card is-indigo">
+      <div class="metric-card-top">
+        <span class="metric-card-label">Accuracy</span>
+        <span class="metric-tag">Overall</span>
+      </div>
+      <strong class="metric-card-value" data-m-accuracy>—</strong>
+      <div class="metric-bar"><div class="metric-bar-fill" data-bar-accuracy></div></div>
+      <span class="metric-card-note" data-note-accuracy>Overall correct predictions</span>
+    </div>
+    <div class="card metric-card is-blue">
+      <div class="metric-card-top">
+        <span class="metric-card-label">Precision</span>
+        <span class="metric-tag">Exactness</span>
+      </div>
+      <strong class="metric-card-value" data-m-precision>—</strong>
+      <div class="metric-bar"><div class="metric-bar-fill" data-bar-precision></div></div>
+      <span class="metric-card-note" data-note-precision>Flagged spam that truly is spam</span>
+    </div>
+    <div class="card metric-card is-emerald">
+      <div class="metric-card-top">
+        <span class="metric-card-label">Recall</span>
+        <span class="metric-tag">Coverage</span>
+      </div>
+      <strong class="metric-card-value" data-m-recall>—</strong>
+      <div class="metric-bar"><div class="metric-bar-fill" data-bar-recall></div></div>
+      <span class="metric-card-note" data-note-recall>Actual spam caught by model</span>
+    </div>
+    <div class="card metric-card is-violet">
+      <div class="metric-card-top">
+        <span class="metric-card-label">F1 score</span>
+        <span class="metric-tag">Balance</span>
+      </div>
+      <strong class="metric-card-value" data-m-f1>—</strong>
+      <div class="metric-bar"><div class="metric-bar-fill" data-bar-f1></div></div>
+      <span class="metric-card-note" data-note-f1>Harmonic mean of precision &amp; recall</span>
+    </div>
+  </div>
+
+  <div class="insights-grid">
+    <div class="card">
+      <h2 class="section-card-title">Confusion matrix</h2>
+      <p class="section-card-sub" data-split-caption>Evaluated on the held-out test split.</p>
+      <div class="matrix-grid">
+        <div class="matrix-cell is-good">
+          <div class="matrix-cell-top">
+            <span class="matrix-code">TN</span>
+            <small data-cm-tn-pct>—</small>
+          </div>
+          <strong data-cm-tn>—</strong>
+          <span>True ham (correctly cleared)</span>
+        </div>
+        <div class="matrix-cell is-warn">
+          <div class="matrix-cell-top">
+            <span class="matrix-code">FP</span>
+            <small data-cm-fp-pct>—</small>
+          </div>
+          <strong data-cm-fp>—</strong>
+          <span>False alarm (ham flagged spam)</span>
+        </div>
+        <div class="matrix-cell is-warn">
+          <div class="matrix-cell-top">
+            <span class="matrix-code">FN</span>
+            <small data-cm-fn-pct>—</small>
+          </div>
+          <strong data-cm-fn>—</strong>
+          <span>Missed spam (spam marked ham)</span>
+        </div>
+        <div class="matrix-cell is-good">
+          <div class="matrix-cell-top">
+            <span class="matrix-code">TP</span>
+            <small data-cm-tp-pct>—</small>
+          </div>
+          <strong data-cm-tp>—</strong>
+          <span>True spam (correctly caught)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-card-title">Dataset &amp; pipeline</h2>
+      <p class="section-card-sub" data-algorithm-caption>Loading model details...</p>
+      <div class="balance-bar" role="img" aria-label="Dataset balance between ham and spam">
+        <div class="balance-ham" data-balance-ham></div>
+        <div class="balance-spam" data-balance-spam></div>
+      </div>
+      <div class="balance-legend">
+        <div class="balance-item">
+          <span class="balance-swatch-wrap"><span class="balance-swatch is-ham"></span>Ham (ordinary messages)</span>
+          <strong data-count-ham>—</strong>
+        </div>
+        <div class="balance-item">
+          <span class="balance-swatch-wrap"><span class="balance-swatch is-spam"></span>Spam messages</span>
+          <strong data-count-spam>—</strong>
+        </div>
+      </div>
+      <div class="spec-list">
+        <div class="spec-row">
+          <span>ROC-AUC</span>
+          <strong data-m-auc>—</strong>
+        </div>
+        <div class="spec-row">
+          <span>Feature count</span>
+          <strong data-vocab-size>—</strong>
+        </div>
+        <div class="spec-row">
+          <span>Train / test split</span>
+          <strong data-split-ratio>—</strong>
+        </div>
+        <div class="spec-row">
+          <span>Random seed</span>
+          <strong data-split-seed>—</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card threshold-card">
+    <div class="threshold-head">
+      <div>
+        <h2 class="section-card-title">Decision threshold explorer</h2>
+        <p class="section-card-sub">Adjust the spam probability cutoff to inspect false-alarm vs. missed-spam trade-offs on the test split.</p>
+      </div>
+      <div class="threshold-readout">
+        <span>Cutoff</span>
+        <strong data-threshold-value>0.50</strong>
+      </div>
+    </div>
+    <label class="sr-only" for="threshold-slider">Spam probability threshold</label>
+    <input
+      id="threshold-slider"
+      type="range"
+      class="threshold-slider"
+      min="0.10"
+      max="0.90"
+      step="0.05"
+      value="0.50"
+      data-threshold-slider
+    />
+    <div class="threshold-metrics">
+      <div class="threshold-stat">
+        <span>Accuracy</span>
+        <strong data-th-acc>—</strong>
+      </div>
+      <div class="threshold-stat">
+        <span>Precision</span>
+        <strong data-th-prec>—</strong>
+      </div>
+      <div class="threshold-stat">
+        <span>Recall</span>
+        <strong data-th-rec>—</strong>
+      </div>
+      <div class="threshold-stat">
+        <span>F1 score</span>
+        <strong data-th-f1>—</strong>
+      </div>
+      <div class="threshold-stat">
+        <span>False alarms</span>
+        <strong data-th-fp>—</strong>
+      </div>
+      <div class="threshold-stat">
+        <span>Missed spam</span>
+        <strong data-th-fn>—</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="terms-grid">
+    <div class="card">
+      <h2 class="section-card-title">Strongest spam indicators</h2>
+      <p class="section-card-sub">Highest positive Logistic Regression weights.</p>
+      <div class="term-bars" data-spam-terms></div>
+    </div>
+    <div class="card">
+      <h2 class="section-card-title">Strongest ham indicators</h2>
+      <p class="section-card-sub">Highest negative weights leaning toward ordinary messages.</p>
+      <div class="term-bars" data-ham-terms></div>
+    </div>
+  </div>
+
+  <p class="source-caption" data-model-source></p>
+</section>

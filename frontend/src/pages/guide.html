@@ -1,0 +1,133 @@
+<section class="page-view" aria-labelledby="guide-title">
+  <div class="page-head">
+    <div>
+      <h1 id="guide-title" class="page-title">Guide &amp; API reference</h1>
+      <p class="page-subtitle">
+        How SpamShield runs locally, keyboard shortcuts, REST endpoints, and interactive walkthrough controls.
+      </p>
+    </div>
+  </div>
+
+  <div class="card-pine tour-cta-card" data-tour="guide-replay">
+    <div>
+      <h2>Need a quick walkthrough?</h2>
+      <p>
+        Launch the interactive spotlight tour to step through the Scanner, local History log, Model Insights, and Guide controls.
+      </p>
+    </div>
+    <button type="button" class="btn btn-primary" data-start-tour>
+      Replay spotlight tour
+    </button>
+  </div>
+
+  <div class="guide-grid">
+    <div class="card">
+      <h2 class="section-card-title">How it works</h2>
+      <p class="section-card-sub">Everything runs locally on CPU with no external AI service or API keys.</p>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="guide-step-num">1</div>
+          <div>
+            <h3>Text vectorization</h3>
+            <p data-guide-vocab>Incoming SMS text is converted into word (1–2) and character (3–5) TF-IDF features across the trained SMS corpus.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">2</div>
+          <div>
+            <h3>Class-balanced scoring</h3>
+            <p>Logistic Regression computes calibrated spam and ham probabilities while compensating for the smaller spam class count.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">3</div>
+          <div>
+            <h3>Token explanations</h3>
+            <p>Each matched token shows its directional contribution so you can verify why a message was flagged or cleared.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-num">4</div>
+          <div>
+            <h3>Safe manual fallback</h3>
+            <p>If zero words match the trained vocabulary, SpamShield returns “Unknown — review manually” instead of guessing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-card-title">Keyboard shortcuts</h2>
+      <p class="section-card-sub">Navigate faster without reaching for your mouse.</p>
+      <div class="shortcut-list">
+        <div class="shortcut-row">
+          <span>Open command palette</span>
+          <kbd>Ctrl + K</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Submit message on Scanner</span>
+          <kbd>Ctrl + Enter</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Dismiss tour or palette</span>
+          <kbd>Esc</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Move through command list</span>
+          <kbd>&uarr; / &darr;</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-card-title">Backend API endpoints</h2>
+    <p class="section-card-sub">Served locally by FastAPI with strict input validation and security response headers.</p>
+    <div class="endpoint-list">
+      <div class="endpoint-item">
+        <div class="endpoint-head">
+          <span class="method-pill">GET</span>
+          <code class="endpoint-path">/api/config</code>
+          <span class="badge badge-neutral">alias: /config</span>
+        </div>
+        <p class="endpoint-desc">Returns app title, quick sample messages, dataset provenance, and latest accuracy summary.</p>
+      </div>
+      <div class="endpoint-item">
+        <div class="endpoint-head">
+          <span class="method-pill is-post">POST</span>
+          <code class="endpoint-path">/api/predict</code>
+        </div>
+        <p class="endpoint-desc">Accepts JSON <code>{"message": "..."}</code> and returns verdict, confidence, probabilities, notes, and token signals.</p>
+      </div>
+      <div class="endpoint-item">
+        <div class="endpoint-head">
+          <span class="method-pill is-post">POST</span>
+          <code class="endpoint-path">/api/predict-batch</code>
+        </div>
+        <p class="endpoint-desc">Accepts JSON <code>{"messages": ["...", "..."]}</code> (up to 50 lines) and returns per-message classifications plus summary counts.</p>
+      </div>
+      <div class="endpoint-item">
+        <div class="endpoint-head">
+          <span class="method-pill is-post">POST</span>
+          <code class="endpoint-path">/api/run</code>
+          <span class="badge badge-neutral">alias: /run</span>
+        </div>
+        <p class="endpoint-desc">Legacy endpoint accepting a JSON array of strings in field order, e.g. <code>["Claim your free prize now"]</code>.</p>
+      </div>
+      <div class="endpoint-item">
+        <div class="endpoint-head">
+          <span class="method-pill">GET</span>
+          <code class="endpoint-path">/api/insights</code>
+        </div>
+        <p class="endpoint-desc">Returns precision, recall, F1, confusion matrix, class counts, vocabulary size, and top spam/ham terms.</p>
+      </div>
+      <div class="endpoint-item">
+        <div class="endpoint-head">
+          <span class="method-pill">GET</span>
+          <code class="endpoint-path">/api/health</code>
+        </div>
+        <p class="endpoint-desc">Simple local liveness check returning service status.</p>
+      </div>
+    </div>
+  </div>
+</section>

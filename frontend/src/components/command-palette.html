@@ -1,0 +1,29 @@
+<div class="palette-backdrop" data-palette-backdrop hidden>
+  <div
+    class="palette-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="palette-heading"
+  >
+    <h2 id="palette-heading" class="sr-only">Command palette</h2>
+    <div class="palette-search-row">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="text"
+        class="palette-input"
+        placeholder="Jump to a page or run an action..."
+        autocomplete="off"
+        data-palette-input
+      />
+    </div>
+    <ul class="palette-list" role="listbox" data-palette-list></ul>
+    <div class="palette-empty" data-palette-empty hidden>No matching commands.</div>
+    <div class="palette-footer">
+      <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> select</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
+  </div>
+</div>

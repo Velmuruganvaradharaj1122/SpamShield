@@ -1,0 +1,66 @@
+<section class="page-view" aria-labelledby="history-title">
+  <div class="page-head">
+    <div>
+      <h1 id="history-title" class="page-title">Scan history</h1>
+      <p class="page-subtitle">
+        Messages you check are saved only in your browser's local storage. Filter, review, export, or clear them anytime.
+      </p>
+    </div>
+    <div class="page-head-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-export-csv>Export CSV</button>
+      <button type="button" class="btn btn-danger btn-sm" data-clear-history>Clear all</button>
+    </div>
+  </div>
+
+  <div class="summary-strip" data-history-summary>
+    <div class="card summary-card">
+      <span>Total scans</span>
+      <strong data-sum-total>0</strong>
+      <small>Stored locally</small>
+    </div>
+    <div class="card summary-card is-spam">
+      <span>Spam flagged</span>
+      <strong data-sum-spam>0</strong>
+      <small data-sum-spam-pct>0% of scans</small>
+    </div>
+    <div class="card summary-card is-ham">
+      <span>Safe (Ham)</span>
+      <strong data-sum-ham>0</strong>
+      <small data-sum-ham-pct>0% of scans</small>
+    </div>
+    <div class="card summary-card is-accent">
+      <span>Avg confidence</span>
+      <strong data-sum-conf>—</strong>
+      <small>Across known verdicts</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="history-toolbar" data-tour="history-toolbar">
+      <div class="history-search-wrap">
+        <label class="sr-only" for="history-search">Search scan history</label>
+        <input
+          id="history-search"
+          type="search"
+          class="text-input"
+          placeholder="Search messages..."
+          data-history-search
+        />
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter by verdict">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="spam">Spam</button>
+        <button type="button" class="filter-pill" data-filter="ham">Ham</button>
+        <button type="button" class="filter-pill" data-filter="unknown">Unknown</button>
+      </div>
+    </div>
+
+    <div class="history-list" data-history-list></div>
+    <div class="empty-state" data-history-empty hidden>
+      <h3>No scans to show</h3>
+      <p data-history-empty-text>Run a message check on the Scanner page and it will appear here automatically.</p>
+      <a class="btn btn-primary btn-sm" href="/" data-route-link>Go to Scanner</a>
+    </div>
+  </div>
+</section>

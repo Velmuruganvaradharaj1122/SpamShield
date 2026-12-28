@@ -1,0 +1,45 @@
+export const TOUR_STEPS = [
+  {
+    view: '/',
+    sel: '[data-tour="scanner-form"]',
+    parent: '.scanner-grid',
+    title: 'Check any SMS locally',
+    text: 'Paste a message or tap a quick example here, then run a scan. Classification happens entirely on your machine with zero external API calls.',
+  },
+  {
+    view: '/',
+    sel: '[data-tour="result-panel"]',
+    parent: '.scanner-grid',
+    title: 'Verdict & term explanations',
+    text: 'See the spam or ham verdict, probability meter, and the exact words that pushed the model toward that decision.',
+  },
+  {
+    view: '/',
+    sel: '[data-tour="nav"]',
+    parent: '[data-tour="topbar"]',
+    title: 'Navigate with real URLs',
+    text: 'Switch smoothly between Scanner, History, Model Insights, and Guide. Every page updates the browser URL and works on direct refresh.',
+  },
+  {
+    view: '/history',
+    sel: '[data-tour="history-toolbar"]',
+    parent: '.page-view',
+    title: 'Search & filter scan history',
+    text: 'Every scanned message is stored privately in localStorage. Filter by spam, ham, or unknown, search text, or export your log to CSV.',
+  },
+  {
+    view: '/model',
+    sel: '[data-tour="model-metrics"]',
+    parent: '.page-view',
+    title: 'Live model evaluation',
+    text: 'Inspect accuracy, precision, recall, F1 score, the confusion matrix, and top TF-IDF keyword weights straight from the trained model.',
+  },
+  {
+    view: '/guide',
+    sel: '[data-tour="guide-replay"]',
+    parent: '.page-view',
+    title: 'Replay this tour anytime',
+    text: 'Use this button, the topbar Tour button, or the Ctrl+K command palette whenever you want to revisit the walkthrough. Ready to try a live spam sample?',
+    finishLabel: 'Load sample & finish',
+  },
+];

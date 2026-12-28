@@ -1,0 +1,115 @@
+<section class="page-view" aria-labelledby="scanner-title">
+  <div class="page-head">
+    <div>
+      <h1 id="scanner-title" class="page-title" data-scanner-title>Check a message for spam</h1>
+      <p class="page-subtitle" data-scanner-subtitle>
+        Paste any English SMS or short message to classify it locally as spam or ham with live token-level explanations.
+      </p>
+    </div>
+  </div>
+
+  <div class="scanner-grid">
+    <form class="card scanner-form" data-scanner-form data-tour="scanner-form" novalidate>
+      <div class="mode-switch" role="group" aria-label="Scan mode">
+        <button type="button" class="filter-pill is-active" data-mode="single">Single message</button>
+        <button type="button" class="filter-pill" data-mode="batch">Batch (one per line)</button>
+      </div>
+
+      <div>
+        <label class="field-label" for="message-input">
+          <span data-input-label>Message</span>
+          <span class="field-meta" data-char-count>0 / 12,000</span>
+        </label>
+        <textarea
+          id="message-input"
+          class="textarea"
+          rows="6"
+          maxlength="12000"
+          placeholder="Paste a suspicious text or ordinary message here..."
+          required
+          data-message-input
+        ></textarea>
+      </div>
+
+      <div class="sample-strip" data-sample-strip>
+        <span class="sample-strip-label">Quick examples:</span>
+      </div>
+
+      <div class="scanner-actions">
+        <div class="scanner-actions-left">
+          <button type="submit" class="btn btn-primary" data-submit-btn>
+            Check message
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-clear-btn>
+            Clear
+          </button>
+        </div>
+        <span class="shortcut-hint">Ctrl+Enter to scan</span>
+      </div>
+    </form>
+
+    <aside class="card-pine result-panel" aria-label="Classification result" data-tour="result-panel">
+      <div class="result-top-row">
+        <span class="result-label">Classification verdict</span>
+        <span class="verdict-pill is-idle" data-verdict-pill>
+          <span class="verdict-pill-dot" aria-hidden="true"></span>
+          <span data-verdict-pill-text>IDLE</span>
+        </span>
+      </div>
+
+      <output class="result-output" aria-live="polite" data-result-output>Ready for input</output>
+
+      <div class="result-kpis" data-result-kpis hidden>
+        <div class="result-kpi">
+          <span>Confidence</span>
+          <strong data-kpi-confidence>—</strong>
+        </div>
+        <div class="result-kpi">
+          <span>Matched features</span>
+          <strong data-kpi-features>—</strong>
+        </div>
+        <div class="result-kpi">
+          <span>Risk level</span>
+          <strong data-kpi-risk>—</strong>
+        </div>
+      </div>
+
+      <div class="result-meter" data-result-meter hidden>
+        <div class="result-meter-row">
+          <span>Spam <strong data-spam-prob>0%</strong></span>
+          <span>Ham <strong data-ham-prob>0%</strong></span>
+        </div>
+        <div class="progress-track progress-track-dual">
+          <div class="progress-fill is-spam" data-spam-bar></div>
+          <div class="progress-fill is-ham" data-ham-bar></div>
+        </div>
+      </div>
+
+      <div class="result-notes" data-result-notes>
+        <p>Submit a message to inspect confidence scores, risk level, and matching vocabulary signals.</p>
+      </div>
+
+      <div class="signal-box" data-signal-box hidden>
+        <div class="signal-box-title">Key term signals (weight contribution)</div>
+        <div class="signal-chips" data-signal-chips></div>
+      </div>
+
+      <div class="batch-results" data-batch-results hidden></div>
+
+      <div class="result-footer">
+        <span data-metric-summary>Loading metrics...</span>
+        <a class="badge badge-neutral" href="/model" data-route-link>Inspect model</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="card recent-panel" data-recent-panel hidden>
+    <div class="recent-head">
+      <h2>Recent scans</h2>
+      <a class="btn btn-secondary btn-sm" href="/history" data-route-link>View all history</a>
+    </div>
+    <div class="recent-list" data-recent-list></div>
+  </div>
+
+  <p class="source-caption" data-source-caption></p>
+</section>
