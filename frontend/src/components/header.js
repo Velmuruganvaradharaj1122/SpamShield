@@ -6,7 +6,7 @@ export function mountHeader(root, { onOpenPalette, onStartTour }) {
   root.innerHTML = headerHtml;
 
   const logo = root.querySelector('[data-brand-logo]');
-  if (logo) logo.src = '/favicon.svg';
+  if (logo) logo.src = `${import.meta.env.BASE_URL}favicon.svg`;
 
   const drawer = root.querySelector('#mobile-drawer');
   const menuBtn = root.querySelector('[data-mobile-menu-toggle]');
