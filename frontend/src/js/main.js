@@ -163,7 +163,9 @@ async function bootstrap() {
       defaultSample = cfg.sample[0];
     }
   } catch {
-    footer.setStatus('Local model offline');
+    footer.setStatus(import.meta.env.BASE_URL !== '/'
+      ? 'Static Pages preview · API not connected'
+      : 'Local model offline');
   }
 
   tour.maybeAutoStart();
