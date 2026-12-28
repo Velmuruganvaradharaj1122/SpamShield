@@ -1,5 +1,9 @@
 # SpamShield
 
+## Live preview
+
+Open the [GitHub Pages interface](https://velmuruganvaradharaj1122.github.io/SpamShield/). GitHub Pages hosts the static frontend. SMS classification and live model metrics require the FastAPI backend, which is not hosted on GitHub Pages. Run the backend locally using the Quick start instructions below for full classification.
+
 Local SMS spam detection console with a full-width split-pane scanner, batch mode, token-level explanations, scan history telemetry, interactive model insights, and a guided Spotlight Tour. No external AI service, API key, or GPU required.
 
 ## Highlights
