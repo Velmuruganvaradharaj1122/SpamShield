@@ -1,0 +1,32 @@
+{
+  "name": "SpamShield",
+  "title": "Check a message for spam",
+  "subtitle": "Paste any English SMS or short message to classify it locally as spam or ham with live token-level explanations.",
+  "fields": [
+    "Message"
+  ],
+  "sample": [
+    "Claim your free prize now"
+  ],
+  "quickSamples": [
+    {
+      "label": "Prize scam",
+      "text": "Claim your free prize now! Call 0800-555-0199 immediately to collect your £1000 cash reward."
+    },
+    {
+      "label": "Bank alert",
+      "text": "URGENT: Your account has been suspended. Reply with your PIN or click http://verify-now.example to unlock."
+    },
+    {
+      "label": "Casual reply",
+      "text": "Hey, I'll be at the station around 6:30. Let me know if you want me to grab coffee on the way."
+    },
+    {
+      "label": "Unknown slang",
+      "text": "xyzzy plugh qwertyuiop"
+    }
+  ],
+  "source": "UCI SMS Spam Collection, Almeida & Hidalgo, doi:10.24432/C5CC84, CC BY 4.0. Deduplicated texts.",
+  "kind": "text",
+  "version": "2.0.0"
+}
