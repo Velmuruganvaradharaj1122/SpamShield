@@ -1,5 +1,7 @@
 .venv/
 __pycache__/
+*.pyc
 *.joblib
-
-/data.json
+backend/model_insights.json
+frontend/node_modules/
+*.log
