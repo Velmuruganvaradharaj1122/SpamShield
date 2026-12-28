@@ -5,10 +5,19 @@ let currentCleanup = null;
 let currentPath = null;
 let navigationListeners = new Set();
 
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 function normalizePath(path) {
-  const clean = (path || '/').split('?')[0].split('#')[0];
+  let clean = (path || '/').split('?')[0].split('#')[0];
+  if (basePath && (clean === basePath || clean.startsWith(`${basePath}/`))) {
+    clean = clean.slice(basePath.length) || '/';
+  }
   if (!clean || clean === '/') return '/';
   return clean.replace(/\/+$/, '') || '/';
+}
+
+function publicPath(path) {
+  return basePath ? `${basePath}${path === '/' ? '/' : path}` : path;
 }
 
 export function getCurrentRoute() {
@@ -24,9 +33,9 @@ export async function renderRoute(path, { push = false, replace = false } = {}) 
   const targetPath = normalizePath(path);
 
   if (push && targetPath !== getCurrentRoute()) {
-    window.history.pushState({ path: targetPath }, '', targetPath);
+    window.history.pushState({ path: targetPath }, '', publicPath(targetPath));
   } else if (replace) {
-    window.history.replaceState({ path: targetPath }, '', targetPath);
+    window.history.replaceState({ path: targetPath }, '', publicPath(targetPath));
   }
 
   const route = activeRoutes.get(targetPath) || fallbackRoute;
